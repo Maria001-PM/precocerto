@@ -1,0 +1,21 @@
+PREÇO CERTO - como colocar no ar de graça e usar como app (sem VPS)
+
+Você precisa só de um endereço https gratuito. O jeito mais simples é o GitHub Pages:
+
+1. No iPhone, abra o app Arquivos e toque no zip para abrir a pasta "preco-certo".
+2. Entre em github.com (conta gratuita) e toque em "New repository".
+   Nome: precocerto. Deixe Public e crie.
+3. Toque em "uploading an existing file", escolha TODOS os arquivos da pasta
+   (index.html, sw.js, manifest.webmanifest, jspdf.umd.min.js e os ícones .png) e toque em "Commit changes".
+4. Vá em Settings > Pages. Em "Branch" escolha main e a pasta /(root). Toque em Save.
+5. Espere 1 a 2 minutos. O endereço será:  https://SEUUSUARIO.github.io/precocerto/
+6. Abra esse endereço no SAFARI do iPhone > botão Compartilhar > "Adicionar à Tela de Início".
+   No Android (Chrome): menu ⋮ > "Instalar app".
+
+Depois disso o Preço Certo abre pelo ícone, em tela cheia, funciona sem internet e gera o PDF sem depender do Claude.
+Abra uma vez com internet para ele guardar tudo.
+
+Observações:
+- O endereço fica público, mas os preços e os dados da empresa que você digita ficam só no seu celular.
+- Para atualizar no futuro, troque o index.html no GitHub e mude o número em CACHE='preco-certo-v28' (arquivo sw.js).
+- Quer um APK de verdade para Android? Com o endereço no ar, use o site pwabuilder.com: cole o endereço e baixe o pacote Android.
