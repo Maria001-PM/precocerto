@@ -174,14 +174,77 @@ label textarea{margin-top:4px;min-height:74px;resize:vertical}
 }
 @media (prefers-reduced-motion:reduce){.budget{transition:none}}
 @media (max-width:420px){.edit{grid-template-columns:1fr 1fr}.edit .btn{grid-column:1/-1}}
+
+/* Preço Certo 32: navegação e controles responsivos */
+:root{--accent:#155fba;--head:system-ui,-apple-system,sans-serif;--body:system-ui,-apple-system,sans-serif}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--accent:#79b7ff}}
+:root[data-theme="dark"]{--accent:#79b7ff}
+[hidden]{display:none!important}
+.wrap{max-width:1320px;padding:16px}
+.layout{gap:18px}
+.pcHero{background:#102c49;color:#fff;border-radius:18px;padding:20px;margin-bottom:12px}
+.pcHero h1{font-size:28px;letter-spacing:-.8px;margin:6px 0}
+.pcHero p{margin:0;color:#c6d9ed;font-size:13px}
+.pcEyebrow{font-size:11px;font-weight:700;letter-spacing:1.4px;color:#92d7ff}
+.pcNav{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:5px;margin-bottom:16px}
+.pcNav button{min-height:46px;border-radius:10px;font-size:14px;font-weight:650;color:var(--muted)}
+.pcNav button[aria-pressed=true]{background:var(--accent);color:var(--surface)}
+.pcSectionTitle{font-size:20px;letter-spacing:-.4px;margin:0 0 5px}
+.pcIntro{font-size:13px;color:var(--muted);margin:0 0 15px}
+.seg,.btn,.ghd,.rows,details.box,input,select,textarea,.step{border-radius:12px}
+.seg{border-color:var(--line);background:var(--surface);padding:4px;gap:4px}
+.seg button{border-radius:9px;font-size:13px}
+.seg button[aria-pressed=true],.btn.solid{background:var(--accent);color:var(--surface)}
+.ghd{font-family:var(--body);font-size:15px;min-height:56px}
+.add{color:var(--accent);border-color:var(--line);background:var(--surface);border-radius:12px}
+.row.on{border-left:3px solid var(--accent)}
+.budget{border-radius:20px 20px 0 0}
+.bar{background:#102c49;color:#fff;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+body{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
+.pcCard{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:15px;margin-bottom:12px}
+.pcCard h3{margin:0 0 12px;font-size:16px}
+.pcGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pcGrid>*{min-width:0}
+.pcFull{grid-column:1/-1}
+.pcField{min-width:0;display:block}
+.pcField>span{display:block;font-size:13px;color:var(--muted);font-weight:600}
+.pcField input[type=number]{font-variant-numeric:tabular-nums}
+input[type=range].pcRange{accent-color:var(--accent);padding:0;min-height:36px;height:36px;border:0;background:transparent;width:100%;cursor:pointer;margin:2px 0}
+.pcEnds{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
+.pcMetric{background:var(--soft);border-radius:12px;padding:12px;min-width:0}
+.pcMetric small{display:block;font-size:11px;color:var(--muted)}
+.pcMetric strong{display:block;font-size:22px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;line-height:1.3}
+.pcTrack{height:10px;border-radius:20px;background:var(--line);overflow:hidden;margin:10px 0 4px}
+.pcFill{height:100%;width:0;background:var(--ok);border-radius:20px;transition:width .12s}
+.pcCompare{display:grid;gap:9px;margin:13px 0}
+.pcCompareRow{display:grid;grid-template-columns:58px minmax(0,1fr) 65px;align-items:center;gap:8px;font-size:12px;font-variant-numeric:tabular-nums}
+.pcCompareRow .pcTrack{margin:0;height:7px}
+.pcCompareRow strong{text-align:right}
+.pcWarn{border-left:3px solid var(--accent);padding:8px 10px;font-size:12px;color:var(--muted);background:var(--soft);border-radius:6px;margin:10px 0}
+.pcStatus{font-size:13px;font-weight:650;margin:8px 0}
+.pcCheck{display:flex;align-items:flex-start;gap:9px;font-size:13px}
+.pcCheck input{width:20px;min-height:20px;height:20px;margin:0;flex:none;accent-color:var(--accent)}
+.pcCard .btn{width:100%}
+.pcCard button:disabled{opacity:.5;cursor:not-allowed}
+.pcBudgetSummary{border-radius:14px;background:var(--soft);padding:12px;margin:10px 0}
+.pcBudgetSummary .tr.big{font-size:25px}
+.pcRangeBudget{margin:2px 0 0}
+.pcQuick{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.pcQuick button{font-size:12px;border:1px solid var(--line);padding:8px 12px;border-radius:99px;background:var(--surface)}
+.pcBudgetDetails{margin-bottom:12px}
+@media(min-width:980px){.layout{grid-template-columns:minmax(0,1fr) 420px}.budget{border-radius:18px;top:16px}body{padding-bottom:24px}}
+@media(max-width:420px){.wrap{padding:10px}.pcCard{padding:12px}.pcMetric strong{font-size:20px}.pcGrid{gap:8px}}
+@media(prefers-reduced-motion:reduce){.pcFill{transition:none}}
+
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="layout">
     <main>
-      <h1>Preço Certo</h1>
-      <p class="lead">Tabela de serviços elétricos. Toque numa categoria, use + para adicionar e acompanhe o total embaixo.</p>
+      <header class="pcHero"><div class="pcEyebrow">ELÉTRICA · ORÇAMENTOS</div><h1>Preço Certo</h1><p>Planeje o circuito. Calcule o material. Feche o orçamento.</p></header>
+<nav class="pcNav" aria-label="Áreas do aplicativo"><button type="button" data-pc-tab="services" aria-pressed="true">Serviços</button><button type="button" data-pc-tab="electric" aria-pressed="false">Calculadoras</button><button type="button" data-pc-tab="settings" aria-pressed="false">Ajustes</button></nav>
+<section id="pc-services"><h2 class="pcSectionTitle">Tabela de serviços</h2><p class="pcIntro">Escolha a referência e adicione os serviços ao orçamento.</p>
 
       <div class="seg" role="group" aria-label="O que cobrar">
         <button type="button" id="supply0" aria-pressed="true">Só mão de obra</button>
@@ -210,7 +273,9 @@ label textarea{margin-top:4px;min-height:74px;resize:vertical}
       </div>
       <div class="chips" id="chips"></div>
 
-      <div id="list"></div>
+      <div id="list"></div></section>
+<section id="pc-electric" hidden><h2 class="pcSectionTitle">Calculadoras elétricas</h2><p class="pcIntro">Arraste as barras ou digite valores exatos. Resultados atualizados em tempo real.</p><div id="pc-electric-root"></div></section>
+<section id="pc-settings" hidden><h2 class="pcSectionTitle">Ajustes e preços</h2><p class="pcIntro">Personalize valores, margens e serviços próprios.</p>
 
       <details class="box">
         <summary>Ajustes gerais da tabela</summary>
@@ -264,7 +329,7 @@ label textarea{margin-top:4px;min-height:74px;resize:vertical}
       </details>
 
       <p class="foot">Parte dos serviços usa como referência a Tabela de Preços Médios de Serviços Elétricos 2026 (Engehall) e a Tabela de Orçamentos 2025: só mão de obra, sem custo de material. Os demais valores são estimativas de mão de obra para uma cidade menor e servem de ponto de partida. Confirme com os preços do seu fornecedor e com o que os clientes da sua região aceitam. Serviços de padrão de entrada seguem as regras da concessionária local.</p>
-    </main>
+    </section></main>
 
     <aside class="budget" id="budget" aria-label="Orçamento">
       <div class="bhead">
@@ -272,7 +337,7 @@ label textarea{margin-top:4px;min-height:74px;resize:vertical}
         <button type="button" class="btn small ghost closeB" id="closeBudget">Fechar</button>
       </div>
 
-      <div class="bfields">
+      <details class="box pcBudgetDetails" open><summary>Cliente e condições do serviço</summary><div class="bfields" style="padding:0 12px">
         <label class="full">Nome da sua empresa (aparece no PDF)
           <input type="text" data-set="company" data-kind="str" placeholder="Ex.: Silva Instalações Elétricas">
         </label>
@@ -343,8 +408,8 @@ label textarea{margin-top:4px;min-height:74px;resize:vertical}
         <p class="hint full">Visitas: quantas vezes você vai ao local (3 finais de semana = 3). A distância e a taxa são cobradas em cada visita.</p>
       </div>
 
-      <div id="lines"></div>
-      <div class="tot" id="totals"></div>
+      </details><h3 style="font-size:16px;margin:12px 0 4px">Itens do orçamento</h3><div id="lines"></div>
+      <div class="tot pcBudgetSummary" id="totals"></div>
 
       <details class="box" id="lucroBox" style="margin-top:14px">
         <summary>Meu lucro (só para você, não vai no PDF)</summary>
@@ -1185,6 +1250,109 @@ $('#supply1').setAttribute('aria-pressed',!!S.set.supply);
 $('#srcSel').value=S.set.src==='B'?'B':'E';
 $('#lvSel').value=(S.set.level==='min'||S.set.level==='max')?S.set.level:'med';
 renderChips();renderAll();
+
+/* Calculadora de estimativa resistiva e integração com orçamento */
+function evaluateElectric(d){
+  const sizes=[1.5,2.5,4,6,10,16,25,35,50,70,95,120,150,185,240,300];
+  const k=d.system==="3"?Math.sqrt(3):2;
+  const rho=d.rho;
+  const v=d.voltage,fp=d.fp,eta=d.eta;
+  const I=d.source==="power"?d.power/( (d.system==="3"?Math.sqrt(3):1)*v*fp*eta):d.current;
+  const drop=k*rho*d.distance*I/d.section;
+  const pct=drop/v*100;
+  const maxDist=d.limit*v*d.section/(100*k*rho*I);
+  const minArea=k*rho*d.distance*I/(v*d.limit/100);
+  const minSize=sizes.find(s=>s>=Math.max(d.minSection,minArea));
+  const corrected=d.ampacity*d.temp*d.group;
+  const quantity=d.distance*(1+d.reserve/100)*d.conductors;
+  const peQuantity=d.distance*(1+d.reserve/100);
+  return {I,drop,pct,maxDist,minArea,minSize,corrected,quantity,peQuantity,cost:quantity*d.price+peQuantity*d.pePrice,estimatedPower:(d.system==="3"?Math.sqrt(3):1)*v*I*fp,dropOK:pct<=d.limit,protectionOK:d.ampacity>0&&d.breaker>0&&I<=d.breaker&&d.breaker<=corrected,minimumOK:d.section>=d.minSection,sizes,k};
+}
+(function setupPC32(){
+  var root=$('#pc-electric-root');
+  function range(id,title,value,min,max,step,unit){
+    return '<label class="pcField"><span>'+title+' ('+unit+')</span><input id="pc-'+id+'" type="number" inputmode="decimal" min="'+min+'" max="'+max+'" step="any" value="'+value+'"><input class="pcRange" type="range" id="pc-r-'+id+'" aria-label="'+title+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+value+'"><div class="pcEnds"><span>'+min+' '+unit+'</span><span>'+max+' '+unit+'</span></div></label>';
+  }
+  function select(id,title,opts,value){return '<label class="pcField"><span>'+title+'</span><select id="pc-'+id+'">'+opts.map(function(o){return '<option value="'+o[0]+'"'+(String(o[0])===String(value)?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select></label>'}
+  function metric(id,title){return '<div class="pcMetric"><small>'+title+'</small><strong id="pc-out-'+id+'">—</strong></div>'}
+  var sizes=[1.5,2.5,4,6,10,16,25,35,50,70,95,120,150,185,240,300];
+  root.innerHTML='<div class="pcCard"><h3>1. Dados do circuito</h3><div class="pcQuick"><button type="button" data-preset="ac">Ar 127 V · 12,24 A</button><button type="button" data-preset="220">Circuito 220 V</button><button type="button" data-preset="motor">Motor trifásico</button></div><div class="pcGrid">'+
+  select('system','Sistema',[['1','Monofásico / duas fases'],['3','Trifásico equilibrado']],'1')+
+  select('source','Dados disponíveis',[['current','Corrente da placa (A)'],['power','Potência ativa / útil (W)']],'current')+
+  range('voltage','Tensão entre condutores',127,12,1000,1,'V')+
+  '<div id="pc-current-wrap">'+range('current','Corrente',12.24,.1,1000,.1,'A')+'</div><div class="pcFull pcGrid" id="pc-power-wrap" hidden>'+range('power','Potência',1500,1,300000,50,'W')+range('eta','Rendimento (1 = potência elétrica)',1,.1,1,.01,'')+'</div>'+
+  range('fp','Fator de potência',.95,.1,1,.01,'')+
+  range('distance','Distância de ida',20,1,1000,1,'m')+
+  '</div></div><div class="pcCard"><h3>2. Condutor e queda de tensão</h3><div class="pcGrid">'+
+  select('section','Bitola consultada',sizes.map(s=>[s,s+' mm²']),2.5)+
+  select('minSection','Seção mínima do circuito (informada)',[[1.5,'1,5 mm²'],[2.5,'2,5 mm²'],[4,'4 mm²'],[6,'6 mm²'],[10,'10 mm²'],[16,'16 mm²']],2.5)+
+  range('limit','Limite de projeto do trecho',3,.5,7,.1,'%')+
+  select('rho','Resistividade adotada',[['.0225','Cobre · projeto (0,0225)'],['.0175','Cobre · 20 °C (0,0175)'],['.036','Alumínio · estimativa (0,036)']],'.0225')+
+  '</div><div class="pcWarn">Estimativa resistiva, sem reatância; não substitui cálculo completo, queda a montante, transitórios ou instruções do fabricante. O limite é do trecho, não da instalação inteira.</div></div>'+
+  '<div class="pcCard" aria-live="polite"><h3>Resultado em tempo real</h3><div class="pcGrid">'+metric('current','Corrente de projeto')+metric('drop','Queda de tensão')+metric('volts','Tensão estimada na carga')+metric('max','Distância máxima pela queda')+metric('min','Bitola mínima pela queda e seção informada')+metric('power','Potência elétrica ativa estimada')+'</div><div class="pcTrack"><div class="pcFill" id="pc-dropbar"></div></div><div class="pcEnds"><span>0%</span><span id="pc-limit-caption"></span></div><p class="pcStatus" id="pc-dropstatus"></p><h3>Comparação entre bitolas</h3><div class="pcCompare" id="pc-compare"></div></div>'+
+  '<div class="pcCard"><h3>3. Capacidade de corrente e disjuntor</h3><p class="pcIntro">Informe a capacidade de tabela do cabo para o método de instalação e os fatores de correção aplicáveis. Nenhum valor normativo é presumido.</p><div class="pcGrid">'+range('ampacity','Capacidade de tabela (0 = não informada)',0,0,1200,1,'A')+range('temp','Fator de temperatura',1,.1,1.5,.01,'')+range('group','Fator de agrupamento',1,.1,1,.01,'')+range('breaker','Disjuntor consultado (0 = não informado)',0,0,1000,1,'A')+metric('corrected','Capacidade corrigida')+'</div><p class="pcStatus" id="pc-protect"></p><p class="pcWarn">Verificação parcial Ib ≤ In ≤ Iz. Valide também I₂, curto-circuito, tempo de desligamento, PE, método, isolação, fabricante e normas aplicáveis. Alterar a seção exige atualizar a capacidade de tabela.</p></div>'+
+  '<div class="pcCard"><h3>4. Materiais e orçamento</h3><div class="pcGrid">'+range('conductors','Condutores ativos (sem terra)',2,2,4,1,'un')+range('reserve','Reserva de compra',10,0,30,1,'%')+range('price','Preço por metro do ativo',0,0,500,.5,'R$')+range('pePrice','Preço por metro do terra',0,0,500,.5,'R$')+metric('length','Metragem de ativos')+metric('pe','Metragem de terra')+metric('cost','Custo de cabos')+'</div><label class="pcField"><span>Mão de obra total (R$)</span><input id="pc-labor" type="number" inputmode="decimal" min="0" step="0.01" value="0"></label><p class="pcWarn">O terra é orçado separadamente; sua seção deve ser definida e validada à parte. O preço é custo bruto, sem a margem já calculada pelo orçamento.</p><label class="pcCheck"><input type="checkbox" id="pc-verified">Confirmei a seção, a proteção, o método e os preços para este circuito.</label><button type="button" class="btn solid" id="pc-add" disabled>Adicionar ao orçamento</button><p class="msg" id="pc-msg" role="status"></p></div>';
+  function el(id){return $('#pc-'+id)}
+  function fmt(n,d){return Number.isFinite(n)?n.toLocaleString('pt-BR',{maximumFractionDigits:d==null?2:d}):'—'}
+  function out(id,s){el('out-'+id).textContent=s}
+  function data(){
+    var d={};root.querySelectorAll('input[type=number],select').forEach(function(e){var id=e.id.slice(3);d[id]=e.tagName==='SELECT'&&['system','source'].includes(id)?e.value:e.value.trim()===''?NaN:Number(e.value)});
+    return d;
+  }
+  function status(e,good,txt){e.textContent=txt;e.style.color=good?'var(--ok)':'var(--danger)'}
+  function render(){
+    var d=data();
+    el('current-wrap').hidden=d.source==='power';el('power-wrap').hidden=d.source!=='power';
+    var active=Object.keys(d).filter(k=>!(d.source==='power'&&k==='current')&&!(d.source==='current'&&['power','eta'].includes(k)));
+    var valid=active.every(k=>typeof d[k]==='string'||Number.isFinite(d[k])&&d[k]>=Number(el(k).min||0)&&d[k]<=Number(el(k).max||Infinity));
+    el('add').disabled=true;
+    if(!valid){root.querySelectorAll('[id^=pc-out-]').forEach(e=>e.textContent='—');el('dropbar').style.width='0';el('compare').replaceChildren();el('protect').textContent='';status(el('dropstatus'),false,'Revise os valores fora dos limites.');return null}
+    if(d.source==='current')d.eta=1;
+    var q=evaluateElectric(d);
+    out('current',fmt(q.I)+' A');out('drop',fmt(q.pct)+'% · '+fmt(q.drop)+' V');out('volts',fmt(d.voltage-q.drop)+' V');out('max',fmt(q.maxDist,1)+' m');out('min',q.minSize?fmt(q.minSize)+' mm²':'Acima de 300 mm²');out('power',fmt(q.estimatedPower,0)+' W');
+    el('limit-caption').textContent='Limite '+fmt(d.limit)+'%';el('dropbar').style.width=Math.min(100,q.pct/d.limit*100)+'%';el('dropbar').style.background=q.dropOK?'var(--ok)':'var(--danger)';
+    status(el('dropstatus'),q.dropOK&&q.minimumOK,q.dropOK&&q.minimumOK?'Atende à queda e à seção mínima informada.':'Não atende à queda ou à seção mínima informada.');
+    var compare=sizes.filter(s=>s>=Math.max(1.5,d.section/4)&&s<=d.section*8);
+    if(q.minSize&&!compare.includes(q.minSize))compare.push(q.minSize);
+    compare.sort((a,b)=>a-b);
+    el('compare').innerHTML=compare.map(function(s){var p=q.pct*d.section/s;return '<div class="pcCompareRow"><span>'+fmt(s)+' mm²</span><div class="pcTrack"><div class="pcFill" style="width:'+Math.min(100,p/d.limit*100)+'%;background:'+(p<=d.limit?'var(--ok)':'var(--danger)')+'"></div></div><strong>'+fmt(p)+'%</strong></div>'}).join('');
+    out('corrected',d.ampacity?fmt(q.corrected)+' A':'Não informada');
+    status(el('protect'),q.protectionOK,!d.ampacity||!d.breaker?'Informe os dois valores para verificar a proteção.':q.protectionOK?'Atende à condição Ib ≤ In ≤ Iz informada.':'Não atende à condição Ib ≤ In ≤ Iz.');
+    out('length',fmt(q.quantity,1)+' m');out('pe',fmt(q.peQuantity,1)+' m');out('cost',BRL.format(q.cost));
+    var countOK=Number.isInteger(d.conductors)&&(d.system==='3'?d.conductors>=3:d.conductors===2);
+    el('add').disabled=!(el('verified').checked&&q.dropOK&&q.minimumOK&&q.protectionOK&&countOK&&d.voltage-q.drop>0&&(d.labor>0||q.cost>0));
+    return {d,q};
+  }
+  function assign(id,value){el(id).value=value;if(el('r-'+id))el('r-'+id).value=value}
+  function invalidate(){el('verified').checked=false;el('msg').textContent=''}
+  root.querySelectorAll('input[type=number]').forEach(function(e){var id=e.id.slice(3),r=el('r-'+id);if(r){r.addEventListener('input',function(){assign(id,r.value);invalidate();if(id==='section')assign('ampacity',0);render()});e.addEventListener('input',function(){if(e.value!=='')r.value=e.value;invalidate();render()})}else e.addEventListener('input',function(){invalidate();render()})});
+  root.querySelectorAll('select').forEach(function(e){e.addEventListener('change',function(){invalidate();if(e===el('section')||e===el('rho'))assign('ampacity',0);if(e===el('system'))assign('conductors',e.value==='3'?3:2);render()})});
+  root.querySelectorAll('[data-preset]').forEach(function(b){b.addEventListener('click',function(){var p=b.dataset.preset;assign('system',p==='motor'?'3':'1');assign('voltage',p==='motor'?380:p==='220'?220:127);assign('source',p==='motor'?'power':'current');assign('current',p==='ac'?12.24:10);assign('power',p==='motor'?3700:1500);assign('fp',p==='motor'?.85:.95);assign('eta',p==='motor'?.9:1);assign('conductors',p==='motor'?3:2);assign('ampacity',0);assign('breaker',0);invalidate();render()})});
+  el('verified').addEventListener('change',render);
+  el('add').addEventListener('click',function(){
+    var x=render();if(!x||el('add').disabled)return;
+    var d=x.d,q=x.q;
+    if(!S.set.supply&&d.labor<=0){el('msg').textContent='Selecione mão de obra + material ou informe mão de obra.';return}
+    if(S.set.supply&&(d.price<=0||d.pePrice<=0)){el('msg').textContent='Informe os preços dos condutores e do terra.';return}
+    var id='pc_circuit_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,6);
+    S.custom.push({id:id,cat:'fios',name:'Circuito '+fmt(d.voltage)+' V · '+fmt(d.section)+' mm² · '+fmt(d.distance)+' m',unit:'vb',labor:d.labor,mat:r2(q.cost),custom:true});
+    S.qty[id]=1;S.notes[id]='Estimativa: '+fmt(q.I)+' A; queda '+fmt(q.pct)+'%; ativos '+fmt(q.quantity,1)+' m; PE '+fmt(q.peQuantity,1)+' m; disj. '+fmt(d.breaker)+' A. Seção do PE a validar.';
+    save();renderAll();invalidate();render();el('msg').textContent='Circuito adicionado. '+(S.set.supply?'Material incluído conforme margem.':'Material por conta do cliente.'); 
+  });
+  document.querySelectorAll('[data-pc-tab]').forEach(function(b){b.addEventListener('click',function(){var tab=b.dataset.pcTab;document.querySelectorAll('[data-pc-tab]').forEach(x=>x.setAttribute('aria-pressed',x===b));['services','electric','settings'].forEach(x=>$('#pc-'+x).hidden=x!==tab);if(tab==='electric')render()})});
+  /* Barras auxiliares para campos de orçamento e ajustes; preserva valores exatos e os eventos originais. */
+  var limits={regional:[-50,100,1],markup:[0,100,1],min:[0,1000,5],rkm:[0,15,.1],wear:[0,10,.1],km:[0,300,1],disc:[0,100,1],visits:[1,30,1],hdays:[0,30,.5],hours:[0,200,.5],hrate:[0,500,5],vfee:[0,500,5],meal:[0,1000,5],valid:[1,90,1]};
+  var syncs=[];
+  document.querySelectorAll('input[data-set]').forEach(function(input){
+    var lim=limits[input.dataset.set];if(!lim)return;
+    var bar=document.createElement('input');bar.type='range';bar.className='pcRange pcRangeBudget';bar.min=lim[0];bar.max=lim[1];bar.step=lim[2];bar.setAttribute('aria-label',input.parentElement.textContent.trim()+' (barra deslizante)');
+    function sync(){var v=Number(input.value);if(Number.isFinite(v)){bar.max=Math.max(lim[1],v);bar.min=Math.min(lim[0],v);bar.value=v}}
+    sync();syncs.push(sync);input.insertAdjacentElement('afterend',bar);bar.addEventListener('input',function(){input.value=bar.value;input.dispatchEvent(new Event('input',{bubbles:true}))});input.addEventListener('input',sync);
+  });
+  $('#clearBudget').addEventListener('click',function(){syncs.forEach(f=>f())});
+  render();
+})();
+
 })();
 </script>
 <script>
