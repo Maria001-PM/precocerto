@@ -1,4 +1,5 @@
-const CACHE='preco-certo-v32';
+// Versão pública do aplicativo: V295. Revisão interna de cache: 33.
+const CACHE='preco-certo-v33';
 const ASSETS=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./jspdf.umd.min.js'];
 self.addEventListener('install',e=>{
   e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()));

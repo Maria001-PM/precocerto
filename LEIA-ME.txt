@@ -1,4 +1,4 @@
-PREÇO CERTO - como colocar no ar de graça e usar como app (sem VPS)
+PREÇO CERTO V295 - como colocar no ar de graça e usar como app (sem VPS)
 
 Você precisa só de um endereço https gratuito. O jeito mais simples é o GitHub Pages:
 
@@ -17,5 +17,5 @@ Abra uma vez com internet para ele guardar tudo.
 
 Observações:
 - O endereço fica público, mas os preços e os dados da empresa que você digita ficam só no seu celular.
-- Para atualizar no futuro, troque o index.html no GitHub e mude o número em CACHE='preco-certo-v28' (arquivo sw.js).
+- Para atualizar no futuro, troque o index.html no GitHub e mude o número em CACHE='preco-certo-v33' (arquivo sw.js). A revisão do cache é independente da versão pública, informada no cabeçalho e na meta app-version do index.html.
 - Quer um APK de verdade para Android? Com o endereço no ar, use o site pwabuilder.com: cole o endereço e baixe o pacote Android.
